@@ -1,0 +1,48 @@
+same topology and configuration as OSPF
+
+on R1
+enable
+configure terminal
+
+router rip
+version 2
+no auto-summary
+
+network 192.168.1.0
+network 10.0.0.0
+
+end
+
+on R2:
+enable
+configure terminal
+
+router rip
+version 2
+no auto-summary
+
+network 10.0.0.0
+
+end
+
+on R3:
+enable
+configure terminal
+
+router rip
+version 2
+no auto-summary
+
+network 192.168.3.0
+network 10.0.0.0
+
+end
+
+on R1
+show ip protocols
+
+to verify routes
+show ip route
+you can see: R 192.168.3.0/24 [120/1] via 10.0.13.2 
+
+test ping : ping 192.168.3.10

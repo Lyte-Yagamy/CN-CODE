@@ -1,0 +1,26 @@
+Press Enter if required.
+You'll initially see:
+Router>
+enable
+configure terminal
+terminal becomes : Router(config)#
+interface gigabitEthernet0/0
+terminal becomes: Router(config-if)#
+ip address 192.168.1.1 255.255.255.0
+no shutdown
+exit
+interface gigabitEthernet0/1
+ip address 192.168.2.1 255.255.255.0
+no shutdown
+exit
+end
+copy running-config startup-config
+Press Enter when asked for the destination filename
+show ip interface brief
+
+Expected result:
+Interface	IP address	Status
+G0/0	192.168.1.1	up/up
+G0/1	192.168.2.1	up/up
+
+
