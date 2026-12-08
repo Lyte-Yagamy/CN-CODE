@@ -1,0 +1,10 @@
+# Terminal 1 (server)
+ncat -l 9000
+# Terminal 2 (client)
+ncat 127.0.0.1 9000
+
+# Terminal 1
+ncat -u -l 9001
+# Terminal 2
+ncat -u 127.0.0.1 9001
+
